@@ -2,7 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0F172A" />
   <title>AGENDA BEST LAP MEDIA 2027</title>
   <link rel="manifest" href="manifest.json" />
@@ -50,7 +52,7 @@
     header {
       background: #0F172A;
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px 10px 14px;
+      padding: calc(env(safe-area-inset-top, 0px) + 18px) 14px 10px 14px;
       flex-shrink: 0;
       z-index: 30;
     }
@@ -334,7 +336,7 @@
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px 10px 4px;
+      padding: 6px 4px calc(env(safe-area-inset-bottom, 0px) + 10px) 4px;
       z-index: 40;
     }
 
