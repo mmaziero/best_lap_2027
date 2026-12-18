@@ -358,7 +358,7 @@
 </head>
 <body>
   <header>
-    <h1>AGENDA BEST LAP MEDIA 2027</h1>
+    <h1 id="pageTitle">AGENDA BEST LAP MEDIA 2027</h1>
     <div class="filter-bar" id="filterBar">
       <button class="cat-btn active" data-cat="TODAS" onclick="setFilter('TODAS')">Todas</button>
       <button class="cat-btn" data-cat="STOCK" onclick="setFilter('STOCK')">Stock</button>
@@ -799,11 +799,23 @@
       alert("Calendário 2027 restaurado ao padrão.");
     }
 
+    const TAB_TITLES = {
+      cal: "AGENDA BEST LAP MEDIA 2027",
+      voo: "VOO / HOTEL",
+      carro: "CARRO",
+      edit: "EDITAR"
+    };
+
     function switchTab(tab) {
       ["cal", "voo", "carro", "edit"].forEach((t) => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("btn-" + t).classList.toggle("active", t === tab);
       });
+      const titleEl = document.getElementById("pageTitle");
+      if (titleEl && TAB_TITLES[tab]) {
+        titleEl.textContent = TAB_TITLES[tab];
+      }
+      document.title = TAB_TITLES[tab] || "AGENDA BEST LAP MEDIA 2027";
     }
 
     if ("serviceWorker" in navigator) {
