@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Best Lap Media | Calendário & Logística 2027</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #1E293B;
+      --surface-elevated: #0F172A;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #334155;
+      --accent: #38BDF8;
+      --accent-dark: #0284C7;
+
+      /* Cores adaptadas para Dark Mode com ótimo contraste */
+      --stock-bg: rgba(34, 197, 94, 0.18); --stock-txt: #86EFAC; --stock-bd: rgba(34, 197, 94, 0.35);
+      --light-bg: rgba(234, 179, 8, 0.18); --light-txt: #FDE047; --light-bd: rgba(234, 179, 8, 0.35);
+      --nascar-bg: rgba(59, 130, 246, 0.18); --nascar-txt: #93C5FD; --nascar-bd: rgba(59, 130, 246, 0.35);
+      --mbr-bg: rgba(244, 63, 94, 0.18); --mbr-txt: #FDA4AF; --mbr-bd: rgba(244, 63, 94, 0.35);
+      --span-bg: rgba(168, 85, 247, 0.18); --span-txt: #D8B4FE; --span-bd: rgba(168, 85, 247, 0.35);
+
+      --ok-bg: rgba(34, 197, 94, 0.2); --ok-txt: #86EFAC;
+      --warn-bg: rgba(245, 158, 11, 0.2); --warn-txt: #FCD34D;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      color-scheme: dark;
+    }
+
+    header {
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      padding: 16px 16px 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header p {
+      margin: 4px 0 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .badge-pwa {
+      font-size: 0.72rem;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .container {
+      padding: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    select, input, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .select-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      color: var(--text);
+      font-weight: 600;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .date-badge {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .cat-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .cat-STOCK { background: var(--stock-bg); color: var(--stock-txt); border-color: var(--stock-bd); }
+    .cat-LIGHT { background: var(--light-bg); color: var(--light-txt); border-color: var(--light-bd); }
+    .cat-NASCAR { background: var(--nascar-bg); color: var(--nascar-txt); border-color: var(--nascar-bd); }
+    .cat-MBR { background: var(--mbr-bg); color: var(--mbr-txt); border-color: var(--mbr-bd); }
+    .cat-SERTÕES, .cat-CASCAVEL { background: var(--span-bg); color: var(--span-txt); border-color: var(--span-bd); }
+
+    .city-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin: 2px 0 8px 0;
+      color: #FFFFFF;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      color: #E2E8F0;
+      font-weight: 600;
+    }
+
+    .tag-green { background: var(--ok-bg); color: var(--ok-txt); border-color: rgba(34, 197, 94, 0.35); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn-txt); border-color: rgba(245, 158, 11, 0.35); }
+
+    .form-group { margin-bottom: 10px; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-dark);
+      color: #FFF;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface-elevated);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 12px 4px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn span.icon { font-size: 1.15rem; }
+
+    .hidden { display: none; }
+
+    .install-banner {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #BAE6FD;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .calc-box {
+      background: var(--surface-elevated);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      color: #E2E8F0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <span>BEST LAP MEDIA · 2027</span>
+      <span class="badge-pwa">DARK PWA</span>
+    </h1>
+    <p>Calendário, voos (CGH), hotéis e rotas de carro no celular</p>
+  </header>
+
+  <div class="container">
+    <div class="install-banner">
+      💡 <strong>Dica para celular:</strong> toque em <strong>Compartilhar</strong> (iPhone) ou <strong>⋮</strong> (Android) e escolha <strong>"Adicionar à tela inicial"</strong> para abrir como app.
+    </div>
+
+    <!-- Filtros globais -->
+    <div class="filters">
+      <select id="filtroCat" class="select-pill" onchange="renderAll()">
+        <option value="TODAS">Todas categorias</option>
+        <option value="STOCK">Stock Car</option>
+        <option value="LIGHT">Stock Light</option>
+        <option value="NASCAR">NASCAR Brasil</option>
+        <option value="MBR">MBR / F-Truck</option>
+        <option value="CASCAVEL DE OURO">Cascavel de Ouro</option>
+        <option value="SERTÕES">Sertões</option>
+      </select>
+
+      <select id="filtroPass" class="select-pill" onchange="renderAll()">
+        <option value="TODOS">Todos passageiros</option>
+        <option value="Você (CGH)">Você (CGH)</option>
+        <option value="Equipe">Equipe</option>
+      </select>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statEtapas">0</div>
+        <div class="stat-lbl">Etapas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statPendVoo">0</div>
+        <div class="stat-lbl">Voos pendentes</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statPendHotel">0</div>
+        <div class="stat-lbl">Hotéis pend.</div>
+      </div>
+    </div>
+
+    <!-- ABA 1: CALENDÁRIO -->
+    <section id="tab-cal">
+      <div id="listaCalendario"></div>
+    </section>
+
+    <!-- ABA 2: VOO & HOTEL -->
+    <section id="tab-voo" class="hidden">
+      <div class="card">
+        <strong>✈️ Regra de Janela de Compra (Nacional / CGH)</strong>
+        <p style="margin:6px 0 0 0; font-size:0.8rem; color:var(--muted);">
+          Meses de pico (julho e dezembro) costumam pedir compra mais antecipada (70 a 105 dias antes); meses regulares geralmente têm boa janela entre 35 e 75 dias antes.
+        </p>
+      </div>
+      <div id="listaVoos"></div>
+    </section>
+
+    <!-- ABA 3: CARRO (KM + PEDÁGIO + TEMPO) -->
+    <section id="tab-carro" class="hidden">
+      <div class="card">
+        <strong>🚗 Parâmetros do Carro (Ida e Volta)</strong>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+          <div class="form-group" style="margin:0;">
+            <label>Combustível (R$/L)</label>
+            <input type="number" id="precoComb" value="6.20" step="0.10" onchange="renderAll()" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Consumo (km/L)</label>
+            <input type="number" id="consumoKmL" value="11.0" step="0.5" onchange="renderAll()" />
+          </div>
+        </div>
+      </div>
+      <div id="listaCarro"></div>
+    </section>
+
+    <!-- ABA 4: EDITAR ETAPA -->
+    <section id="tab-edit" class="hidden">
+      <div class="card">
+        <strong>📝 Editar Etapa / Passageiro / Status</strong>
+        <div class="form-group" style="margin-top:8px;">
+          <label>Escolha a etapa</label>
+          <select id="selectEtapaEdit" onchange="carregarFormEtapa()"></select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="form-group">
+            <label>Passageiro</label>
+            <select id="editPass">
+              <option value="Você (CGH)">Você (CGH)</option>
+              <option value="Equipe">Equipe</option>
+              <option value="Ambos">Ambos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Origem</label>
+            <input type="text" id="editOrigem" />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+          <div class="form-group">
+            <label>KM ida</label>
+            <input type="number" id="editKm" />
+          </div>
+          <div class="form-group">
+            <label>Pedágio ida (R$)</label>
+            <input type="number" id="editPed" step="5" />
+          </div>
+          <div class="form-group">
+            <label>Tempo ida (h)</label>
+            <input type="number" id="editTempo" step="0.5" />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+          <div class="form-group">
+            <label>Voo ref. (R$)</label>
+            <input type="number" id="editVoo" step="50" />
+          </div>
+          <div class="form-group">
+            <label>Status Voo</label>
+            <select id="editStVoo">
+              <option value="Pendente">Pendente</option>
+              <option value="Cotado">Cotado</option>
+              <option value="Comprado">Comprado</option>
+              <option value="N/A">N/A</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status Hotel</label>
+            <select id="editStHotel">
+              <option value="Pendente">Pendente</option>
+              <option value="Reservado">Reservado</option>
+              <option value="N/A">N/A</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="salvarEtapa()">💾 Salvar alterações no celular</button>
+        <button class="btn-secondary" onclick="resetarDados()">↺ Restaurar calendário padrão 2027</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Navegação inferior estilo app -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="btn-cal" onclick="switchTab('cal')">
+      <span class="icon">📅</span>
+      <span>Agenda</span>
+    </button>
+    <button class="nav-btn" id="btn-voo" onclick="switchTab('voo')">
+      <span class="icon">✈️</span>
+      <span>Voo/Hotel</span>
+    </button>
+    <button class="nav-btn" id="btn-carro" onclick="switchTab('carro')">
+      <span class="icon">🚗</span>
+      <span>Carro</span>
+    </button>
+    <button class="nav-btn" id="btn-edit" onclick="switchTab('edit')">
+      <span class="icon">📝</span>
+      <span>Editar</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "best_lap_media_2027_v2";
+
+    const DEFAULT_DATA = [
+      { id: "E01", data: "2027-03-07", categoria: "STOCK", cidade: "Chapecó", uf: "SC", pass: "Você (CGH)", origem: "CGH", km: 980, ped: 165, tempo: 14.5, voo: 950, hotel: 520, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E02", data: "2027-03-14", categoria: "NASCAR", cidade: "Santa Cruz do Sul", uf: "RS", pass: "Você (CGH)", origem: "CGH", km: 1150, ped: 190, tempo: 16.5, voo: 1050, hotel: 540, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E03", data: "2027-03-21", categoria: "MBR", cidade: "Londrina", uf: "PR", pass: "Equipe", origem: "CGH", km: 540, ped: 120, tempo: 8.0, voo: 680, hotel: 460, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E04", data: "2027-04-04", categoria: "STOCK", cidade: "Interlagos", uf: "SP", pass: "Você (CGH)", origem: "SP", km: 25, ped: 0, tempo: 0.8, voo: 0, hotel: 0, stVoo: "N/A", stHotel: "N/A" },
+      { id: "E05", data: "2027-04-04", categoria: "LIGHT", cidade: "Interlagos", uf: "SP", pass: "Você (CGH)", origem: "SP", km: 25, ped: 0, tempo: 0.8, voo: 0, hotel: 0, stVoo: "N/A", stHotel: "N/A" },
+      { id: "E06", data: "2027-04-11", categoria: "NASCAR", cidade: "Cascavel", uf: "PR", pass: "Você (CGH)", origem: "CGH", km: 990, ped: 180, tempo: 14.0, voo: 920, hotel: 500, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E07", data: "2027-04-18", categoria: "MBR", cidade: "Cascavel", uf: "PR", pass: "Equipe", origem: "CGH", km: 990, ped: 180, tempo: 14.0, voo: 920, hotel: 500, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E08", data: "2027-04-25", categoria: "STOCK", cidade: "Brasília", uf: "DF", pass: "Você (CGH)", origem: "CGH", km: 1015, ped: 110, tempo: 14.5, voo: 820, hotel: 560, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E09", data: "2027-04-25", categoria: "LIGHT", cidade: "Brasília", uf: "DF", pass: "Você (CGH)", origem: "CGH", km: 1015, ped: 110, tempo: 14.5, voo: 820, hotel: 560, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E10", data: "2027-05-09", categoria: "STOCK", cidade: "Goiânia", uf: "GO", pass: "Você (CGH)", origem: "CGH", km: 925, ped: 95, tempo: 13.0, voo: 780, hotel: 480, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E11", data: "2027-05-16", categoria: "NASCAR", cidade: "Chapecó", uf: "SC", pass: "Você (CGH)", origem: "CGH", km: 980, ped: 165, tempo: 14.5, voo: 950, hotel: 520, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E12", data: "2027-05-16", categoria: "MBR", cidade: "Santa Cruz do Sul", uf: "RS", pass: "Equipe", origem: "CGH", km: 1150, ped: 190, tempo: 16.5, voo: 1050, hotel: 540, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E13", data: "2027-05-23", categoria: "STOCK", cidade: "Cuiabá", uf: "MT", pass: "Você (CGH)", origem: "CGH", km: 1620, ped: 140, tempo: 23.0, voo: 1180, hotel: 520, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E14", data: "2027-05-23", categoria: "LIGHT", cidade: "Cuiabá", uf: "MT", pass: "Você (CGH)", origem: "CGH", km: 1620, ped: 140, tempo: 23.0, voo: 1180, hotel: 520, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E15", data: "2027-06-06", categoria: "NASCAR", cidade: "Interlagos", uf: "SP", pass: "Você (CGH)", origem: "SP", km: 25, ped: 0, tempo: 0.8, voo: 0, hotel: 0, stVoo: "N/A", stHotel: "N/A" },
+      { id: "E16", data: "2027-06-12", categoria: "MBR", cidade: "Cuiabá", uf: "MT", pass: "Equipe", origem: "CGH", km: 1620, ped: 140, tempo: 23.0, voo: 1180, hotel: 520, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E17", data: "2027-06-20", categoria: "STOCK", cidade: "Velocitta", uf: "SP", pass: "Você (CGH)", origem: "SP", km: 175, ped: 38, tempo: 2.5, voo: 0, hotel: 290, stVoo: "N/A", stHotel: "Pendente" },
+      { id: "E18", data: "2027-07-04", categoria: "NASCAR", cidade: "Cuiabá", uf: "MT", pass: "Você (CGH)", origem: "CGH", km: 1620, ped: 140, tempo: 23.0, voo: 1250, hotel: 540, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E19", data: "2027-07-18", categoria: "STOCK", cidade: "Cascavel", uf: "PR", pass: "Você (CGH)", origem: "CGH", km: 990, ped: 180, tempo: 14.0, voo: 990, hotel: 520, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E20", data: "2027-07-18", categoria: "LIGHT", cidade: "Cascavel", uf: "PR", pass: "Você (CGH)", origem: "CGH", km: 990, ped: 180, tempo: 14.0, voo: 990, hotel: 520, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E21", data: "2027-08-01", categoria: "NASCAR", cidade: "Velocitta", uf: "SP", pass: "Você (CGH)", origem: "SP", km: 175, ped: 38, tempo: 2.5, voo: 0, hotel: 290, stVoo: "N/A", stHotel: "Pendente" },
+      { id: "E22", data: "2027-08-15", categoria: "STOCK", cidade: "Goiânia", uf: "GO", pass: "Você (CGH)", origem: "CGH", km: 925, ped: 95, tempo: 13.0, voo: 810, hotel: 490, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E23", data: "2027-08-15", categoria: "LIGHT", cidade: "Goiânia", uf: "GO", pass: "Você (CGH)", origem: "CGH", km: 925, ped: 95, tempo: 13.0, voo: 810, hotel: 490, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E24", data: "2027-08-15", categoria: "MBR", cidade: "Chapecó", uf: "SC", pass: "Equipe", origem: "CGH", km: 980, ped: 165, tempo: 14.5, voo: 960, hotel: 520, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E25", data: "2027-08-28", categoria: "SERTÕES", cidade: "Largada Cuiabá", uf: "MT", pass: "Você (CGH)", origem: "CGH", km: 1620, ped: 140, tempo: 23.0, voo: 1350, hotel: 2400, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E26", data: "2027-09-19", categoria: "NASCAR", cidade: "Curvelo", uf: "MG", pass: "Você (CGH)", origem: "CGH", km: 680, ped: 115, tempo: 9.5, voo: 790, hotel: 480, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E27", data: "2027-09-26", categoria: "STOCK", cidade: "Santa Cruz do Sul", uf: "RS", pass: "Você (CGH)", origem: "CGH", km: 1150, ped: 190, tempo: 16.5, voo: 1020, hotel: 540, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E28", data: "2027-09-26", categoria: "LIGHT", cidade: "Santa Cruz do Sul", uf: "RS", pass: "Você (CGH)", origem: "CGH", km: 1150, ped: 190, tempo: 16.5, voo: 1020, hotel: 540, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E29", data: "2027-10-24", categoria: "STOCK", cidade: "Curvelo", uf: "MG", pass: "Você (CGH)", origem: "CGH", km: 680, ped: 115, tempo: 9.5, voo: 820, hotel: 480, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E30", data: "2027-10-24", categoria: "NASCAR", cidade: "Londrina", uf: "PR", pass: "Equipe", origem: "CGH", km: 540, ped: 120, tempo: 8.0, voo: 710, hotel: 470, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E31", data: "2027-11-14", categoria: "CASCAVEL DE OURO", cidade: "Cascavel", uf: "PR", pass: "Você (CGH)", origem: "CGH", km: 990, ped: 180, tempo: 14.0, voo: 950, hotel: 530, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E32", data: "2027-11-21", categoria: "STOCK", cidade: "Velopark", uf: "RS", pass: "Você (CGH)", origem: "CGH", km: 1120, ped: 185, tempo: 16.0, voo: 1040, hotel: 550, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E33", data: "2027-11-21", categoria: "LIGHT", cidade: "Velopark", uf: "RS", pass: "Você (CGH)", origem: "CGH", km: 1120, ped: 185, tempo: 16.0, voo: 1040, hotel: 550, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E34", data: "2027-12-05", categoria: "STOCK", cidade: "Interlagos", uf: "SP", pass: "Você (CGH)", origem: "SP", km: 25, ped: 0, tempo: 0.8, voo: 0, hotel: 0, stVoo: "N/A", stHotel: "N/A" },
+      { id: "E35", data: "2027-12-05", categoria: "MBR", cidade: "Guaporé", uf: "RS", pass: "Equipe", origem: "CGH", km: 1090, ped: 180, tempo: 15.5, voo: 1190, hotel: 540, stVoo: "Pendente", stHotel: "Pendente" },
+      { id: "E36", data: "2027-12-12", categoria: "NASCAR", cidade: "Goiânia", uf: "GO", pass: "Você (CGH)", origem: "CGH", km: 925, ped: 95, tempo: 13.0, voo: 1120, hotel: 530, stVoo: "Pendente", stHotel: "Pendente" }
+    ];
+
+    function catClass(cat) {
+      if (cat.startsWith("CASCAVEL")) return "cat-CASCAVEL";
+      return "cat-" + cat;
+    }
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let etapas = loadData();
+
+    function formatDateBR(iso) {
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function janelaCompra(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const evDate = new Date(y, m - 1, d);
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((evDate - hoje) / (1000 * 60 * 60 * 24));
+      const pico = (m === 7 || m === 12);
+      const ini = pico ? 105 : 75;
+      const fim = pico ? 70 : 35;
+
+      const dIni = new Date(evDate); dIni.setDate(dIni.getDate() - ini);
+      const dFim = new Date(evDate); dFim.setDate(dFim.getDate() - fim);
+      const fmt = (dt) => `${String(dt.getDate()).padStart(2, "0")}/${String(dt.getMonth() + 1).padStart(2, "0")}`;
+
+      let status = "Monitorar";
+      let classe = "tag";
+      if (diffDays < 0) {
+        status = "Encerrada";
+      } else if (diffDays >= fim && diffDays <= ini) {
+        status = "JANELA IDEAL AGORA";
+        classe = "tag tag-green";
+      } else if (diffDays < fim) {
+        status = "Comprar logo (tarifa sobe)";
+        classe = "tag tag-warn";
+      }
+
+      return { diffDays, janelaStr: `${fmt(dIni)} a ${fmt(dFim)}`, status, classe };
+    }
+
+    function getFiltered() {
+      const cat = document.getElementById("filtroCat").value;
+      const pass = document.getElementById("filtroPass").value;
+      return etapas.filter((e) => {
+        const okCat = cat === "TODAS" || e.categoria === cat;
+        const okPass = pass === "TODOS" || e.pass === pass || e.pass === "Ambos";
+        return okCat && okPass;
+      });
+    }
+
+    function renderAll() {
+      const list = getFiltered();
+      document.getElementById("statEtapas").textContent = list.length;
+      document.getElementById("statPendVoo").textContent = list.filter((e) => e.stVoo === "Pendente").length;
+      document.getElementById("statPendHotel").textContent = list.filter((e) => e.stHotel === "Pendente").length;
+
+      const precoComb = parseFloat(document.getElementById("precoComb").value) || 6.2;
+      const consumo = parseFloat(document.getElementById("consumoKmL").value) || 11.0;
+
+      // 1. Agenda
+      const calEl = document.getElementById("listaCalendario");
+      calEl.innerHTML = list.map((e) => `
+        <div class="card">
+          <div class="card-top">
+            <span class="date-badge">🗓️ ${formatDateBR(e.data)}</span>
+            <span class="cat-badge ${catClass(e.categoria)}">${e.categoria}</span>
+          </div>
+          <div class="city-title">${e.cidade} (${e.uf})</div>
+          <div class="meta-row">
+            <span class="tag">👤 ${e.pass}</span>
+            <span class="tag">📍 Origem: ${e.origem}</span>
+            <span class="tag">✈️ ${e.stVoo}</span>
+            <span class="tag">🏨 ${e.stHotel}</span>
+          </div>
+        </div>
+      `).join("");
+
+      // 2. Voo & Hotel
+      const vooEl = document.getElementById("listaVoos");
+      vooEl.innerHTML = list.map((e) => {
+        const j = janelaCompra(e.data);
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="date-badge">${formatDateBR(e.data)} · ${e.cidade}</span>
+              <span class="${j.classe}">${j.status}</span>
+            </div>
+            <div class="meta-row">
+              <span class="tag">👤 ${e.pass} (${e.origem})</span>
+              <span class="tag">🎯 Janela voo: ${j.janelaStr}</span>
+              <span class="tag">⏳ ${j.diffDays} dias</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 3. Carro vs Voo
+      const carroEl = document.getElementById("listaCarro");
+      carroEl.innerHTML = list.map((e) => {
+        const kmTotal = e.km * 2;
+        const tempoTotal = (e.tempo * 2).toFixed(1);
+        const combTotal = (kmTotal / consumo) * precoComb;
+        const pedTotal = e.ped * 2;
+        const totalCarro = combTotal + pedTotal;
+        const totalVooHotel = e.voo + e.hotel;
+        const melhor = (e.uf === "SP" && e.km < 250) ? "🚗 Carro (SP)" : (totalCarro < totalVooHotel && e.tempo * 2 <= 20 ? "🚗 Carro compensa" : "✈️ Voo (CGH)");
+
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="date-badge">${formatDateBR(e.data)} · ${e.cidade} (${e.categoria})</span>
+              <span class="tag tag-green">${melhor}</span>
+            </div>
+            <div class="meta-row">
+              <span class="tag">🛣️ ${kmTotal} km (ida/volta)</span>
+              <span class="tag">⏱️ ~${tempoTotal}h estrada</span>
+              <span class="tag">👤 ${e.pass}</span>
+            </div>
+            <div class="calc-box">
+              <strong>Carro:</strong> R$ ${totalCarro.toFixed(0)} (Comb. R$ ${combTotal.toFixed(0)} + Pedágio R$ ${pedTotal.toFixed(0)})<br/>
+              <strong>Voo ref. + Hotel:</strong> R$ ${totalVooHotel.toFixed(0)} (Voo R$ ${e.voo.toFixed(0)} + Hotel R$ ${e.hotel.toFixed(0)})
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function preencherSelectEdicao() {
+      const sel = document.getElementById("selectEtapaEdit");
+      sel.innerHTML = etapas.map((e, idx) =>
+        `<option value="${idx}">${formatDateBR(e.data)} · ${e.categoria} — ${e.cidade}</option>`
+      ).join("");
+      carregarFormEtapa();
+    }
+
+    function carregarFormEtapa() {
+      const idx = parseInt(document.getElementById("selectEtapaEdit").value || "0", 10);
+      const e = etapas[idx];
+      document.getElementById("editPass").value = e.pass;
+      document.getElementById("editOrigem").value = e.origem;
+      document.getElementById("editKm").value = e.km;
+      document.getElementById("editPed").value = e.ped;
+      document.getElementById("editTempo").value = e.tempo;
+      document.getElementById("editVoo").value = e.voo;
+      document.getElementById("editStVoo").value = e.stVoo;
+      document.getElementById("editStHotel").value = e.stHotel;
+    }
+
+    function salvarEtapa() {
+      const idx = parseInt(document.getElementById("selectEtapaEdit").value || "0", 10);
+      etapas[idx].pass = document.getElementById("editPass").value;
+      etapas[idx].origem = (document.getElementById("editOrigem").value || "CGH").toUpperCase();
+      etapas[idx].km = parseFloat(document.getElementById("editKm").value) || 0;
+      etapas[idx].ped = parseFloat(document.getElementById("editPed").value) || 0;
+      etapas[idx].tempo = parseFloat(document.getElementById("editTempo").value) || 0;
+      etapas[idx].voo = parseFloat(document.getElementById("editVoo").value) || 0;
+      etapas[idx].stVoo = document.getElementById("editStVoo").value;
+      etapas[idx].stHotel = document.getElementById("editStHotel").value;
+      saveData(etapas);
+      renderAll();
+      alert("Alterações salvas no aparelho!");
+    }
+
+    function resetarDados() {
+      etapas = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveData(etapas);
+      preencherSelectEdicao();
+      renderAll();
+      alert("Calendário 2027 restaurado ao padrão.");
+    }
+
+    function switchTab(tab) {
+      ["cal", "voo", "carro", "edit"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("btn-" + t).classList.toggle("active", t === tab);
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    preencherSelectEdicao();
+    renderAll();
+  </script>
+</body>
+</html>

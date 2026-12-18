@@ -1,0 +1,17 @@
+{
+  "name": "Best Lap Media — Logística 2027",
+  "short_name": "Best Lap 2027",
+  "description": "Calendário 2027, janela de voos/hotéis e comparativo de carro da Best Lap Media",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0F172A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230F172A'/%3E%3Ctext x='96' y='122' font-size='96' text-anchor='middle' fill='white'%3E🏁%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
