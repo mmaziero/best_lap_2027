@@ -4,25 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0F172A" />
-  <title>Best Lap Media | Calendário & Logística 2027</title>
+  <title>Best Lap Media | Calendário 2027</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg: #0B1120;
-      --surface: #1E293B;
+      --surface: #151E32;
       --surface-elevated: #0F172A;
       --text: #F1F5F9;
       --muted: #94A3B8;
-      --border: #334155;
+      --border: #26334D;
       --accent: #38BDF8;
       --accent-dark: #0284C7;
 
-      /* Cores adaptadas para Dark Mode com ótimo contraste */
-      --stock-bg: rgba(34, 197, 94, 0.18); --stock-txt: #86EFAC; --stock-bd: rgba(34, 197, 94, 0.35);
-      --light-bg: rgba(234, 179, 8, 0.18); --light-txt: #FDE047; --light-bd: rgba(234, 179, 8, 0.35);
-      --nascar-bg: rgba(59, 130, 246, 0.18); --nascar-txt: #93C5FD; --nascar-bd: rgba(59, 130, 246, 0.35);
-      --mbr-bg: rgba(244, 63, 94, 0.18); --mbr-txt: #FDA4AF; --mbr-bd: rgba(244, 63, 94, 0.35);
-      --span-bg: rgba(168, 85, 247, 0.18); --span-txt: #D8B4FE; --span-bd: rgba(168, 85, 247, 0.35);
+      /* Categorias Dark Mode */
+      --stock-bg: rgba(34, 197, 94, 0.22); --stock-txt: #86EFAC; --stock-bd: rgba(34, 197, 94, 0.45);
+      --light-bg: rgba(234, 179, 8, 0.22); --light-txt: #FDE047; --light-bd: rgba(234, 179, 8, 0.45);
+      --nascar-bg: rgba(59, 130, 246, 0.22); --nascar-txt: #93C5FD; --nascar-bd: rgba(59, 130, 246, 0.45);
+      --mbr-bg: rgba(244, 63, 94, 0.22); --mbr-txt: #FDA4AF; --mbr-bd: rgba(244, 63, 94, 0.45);
+      --span-bg: rgba(168, 85, 247, 0.22); --span-txt: #D8B4FE; --span-bd: rgba(168, 85, 247, 0.45);
 
       --ok-bg: rgba(34, 197, 94, 0.2); --ok-txt: #86EFAC;
       --warn-bg: rgba(245, 158, 11, 0.2); --warn-txt: #FCD34D;
@@ -32,113 +32,223 @@
 
     body {
       margin: 0;
-      padding: 0 0 88px 0;
+      padding: 0 0 84px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.35;
       color-scheme: dark;
     }
 
     header {
       background: var(--surface-elevated);
       border-bottom: 1px solid var(--border);
-      color: var(--text);
-      padding: 16px 16px 14px 16px;
+      padding: 12px 14px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      z-index: 30;
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1rem;
       letter-spacing: 0.4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    header p {
-      margin: 4px 0 0 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
     .badge-pwa {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       background: rgba(56, 189, 248, 0.18);
       color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 700;
     }
 
+    .legend-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 8px;
+      scrollbar-width: none;
+    }
+    .legend-bar::-webkit-scrollbar { display: none; }
+
+    .leg-pill {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .leg-pill.inactive { opacity: 0.35; }
+
+    .cat-STOCK { background: var(--stock-bg); color: var(--stock-txt); border-color: var(--stock-bd); }
+    .cat-LIGHT { background: var(--light-bg); color: var(--light-txt); border-color: var(--light-bd); }
+    .cat-NASCAR { background: var(--nascar-bg); color: var(--nascar-txt); border-color: var(--nascar-bd); }
+    .cat-MBR { background: var(--mbr-bg); color: var(--mbr-txt); border-color: var(--mbr-bd); }
+    .cat-SERTÕES, .cat-CASCAVEL { background: var(--span-bg); color: var(--span-txt); border-color: var(--span-bd); }
+
     .container {
-      padding: 12px;
+      padding: 10px 12px;
       max-width: 720px;
       margin: 0 auto;
     }
 
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-    }
-
-    select, input, button {
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    .select-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 10px;
-      color: var(--text);
-      font-weight: 600;
-      flex: 1;
-      min-width: 130px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-
-    .stat-num {
-      font-size: 1.3rem;
+    /* Calendário Vertical por Mês / Fim de Semana */
+    .month-header {
+      font-size: 0.78rem;
       font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
       color: var(--accent);
+      margin: 14px 0 6px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .stat-lbl {
-      font-size: 0.72rem;
+    .month-header:first-child { margin-top: 4px; }
+
+    .weekend-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      margin-bottom: 7px;
+      align-items: center;
+    }
+
+    .weekend-row.empty-fds {
+      opacity: 0.45;
+      padding: 6px 10px;
+    }
+
+    .weekend-row.has-clash {
+      border-color: rgba(244, 63, 94, 0.55);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.2);
+    }
+
+    .fds-date {
+      border-right: 1px solid var(--border);
+      padding-right: 8px;
+      text-align: center;
+    }
+
+    .fds-days {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .fds-sub {
+      font-size: 0.64rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .fds-races {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .race-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .race-chip .rc-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .race-chip .rc-cat {
+      font-size: 0.66rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      opacity: 0.95;
+      white-space: nowrap;
+    }
+
+    .race-chip .rc-city {
+      color: #FFFFFF;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .race-chip .rc-uf {
+      font-size: 0.68rem;
+      opacity: 0.8;
+      white-space: nowrap;
+    }
+
+    .livre-txt {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .clash-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #FDA4AF;
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
+    .toggle-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Outras abas (Voo, Carro, Editar) */
     .card {
       background: var(--surface);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 10px;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
     .card-top {
@@ -150,42 +260,8 @@
       flex-wrap: wrap;
     }
 
-    .date-badge {
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .cat-badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      border: 1px solid transparent;
-    }
-
-    .cat-STOCK { background: var(--stock-bg); color: var(--stock-txt); border-color: var(--stock-bd); }
-    .cat-LIGHT { background: var(--light-bg); color: var(--light-txt); border-color: var(--light-bd); }
-    .cat-NASCAR { background: var(--nascar-bg); color: var(--nascar-txt); border-color: var(--nascar-bd); }
-    .cat-MBR { background: var(--mbr-bg); color: var(--mbr-txt); border-color: var(--mbr-bd); }
-    .cat-SERTÕES, .cat-CASCAVEL { background: var(--span-bg); color: var(--span-txt); border-color: var(--span-bd); }
-
-    .city-title {
-      font-size: 1.04rem;
-      font-weight: 800;
-      margin: 2px 0 8px 0;
-      color: #FFFFFF;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
+    .date-badge { font-weight: 800; font-size: 0.9rem; color: #FFF; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
     .tag {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -194,14 +270,23 @@
       color: #E2E8F0;
       font-weight: 600;
     }
-
     .tag-green { background: var(--ok-bg); color: var(--ok-txt); border-color: rgba(34, 197, 94, 0.35); }
     .tag-warn { background: var(--warn-bg); color: var(--warn-txt); border-color: rgba(245, 158, 11, 0.35); }
+
+    .calc-box {
+      background: var(--surface-elevated);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      color: #E2E8F0;
+    }
 
     .form-group { margin-bottom: 10px; }
     .form-group label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       margin-bottom: 4px;
       color: var(--muted);
@@ -213,6 +298,7 @@
       border: 1px solid var(--border);
       background: var(--surface-elevated);
       color: var(--text);
+      font-size: 0.88rem;
     }
 
     .btn-primary {
@@ -223,9 +309,9 @@
       background: var(--accent-dark);
       color: #FFF;
       font-weight: 800;
+      font-size: 0.9rem;
       cursor: pointer;
     }
-
     .btn-secondary {
       width: 100%;
       padding: 9px;
@@ -234,10 +320,12 @@
       background: var(--surface-elevated);
       color: var(--muted);
       font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
       margin-top: 6px;
     }
 
+    /* Navegação inferior */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -258,7 +346,7 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -269,93 +357,46 @@
     .nav-btn span.icon { font-size: 1.15rem; }
 
     .hidden { display: none; }
-
-    .install-banner {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #BAE6FD;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.78rem;
-      margin-bottom: 10px;
-    }
-
-    .calc-box {
-      background: var(--surface-elevated);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-top: 8px;
-      font-size: 0.8rem;
-      border: 1px solid var(--border);
-      color: #E2E8F0;
-    }
   </style>
 </head>
 <body>
   <header>
     <h1>
       <span>BEST LAP MEDIA · 2027</span>
-      <span class="badge-pwa">DARK PWA</span>
+      <span class="badge-pwa">FDS & CORRIDAS</span>
     </h1>
-    <p>Calendário, voos (CGH), hotéis e rotas de carro no celular</p>
+    <div class="legend-bar" id="legendBar">
+      <button class="leg-pill cat-STOCK" data-cat="STOCK" onclick="toggleCat('STOCK')">STOCK</button>
+      <button class="leg-pill cat-LIGHT" data-cat="LIGHT" onclick="toggleCat('LIGHT')">LIGHT</button>
+      <button class="leg-pill cat-NASCAR" data-cat="NASCAR" onclick="toggleCat('NASCAR')">NASCAR</button>
+      <button class="leg-pill cat-MBR" data-cat="MBR" onclick="toggleCat('MBR')">MBR</button>
+      <button class="leg-pill cat-SERTÕES" data-cat="SERTÕES" onclick="toggleCat('SERTÕES')">SERTÕES</button>
+      <button class="leg-pill cat-CASCAVEL" data-cat="CASCAVEL DE OURO" onclick="toggleCat('CASCAVEL DE OURO')">CASCAVEL</button>
+    </div>
   </header>
 
   <div class="container">
-    <div class="install-banner">
-      💡 <strong>Dica para celular:</strong> toque em <strong>Compartilhar</strong> (iPhone) ou <strong>⋮</strong> (Android) e escolha <strong>"Adicionar à tela inicial"</strong> para abrir como app.
-    </div>
-
-    <!-- Filtros globais -->
-    <div class="filters">
-      <select id="filtroCat" class="select-pill" onchange="renderAll()">
-        <option value="TODAS">Todas categorias</option>
-        <option value="STOCK">Stock Car</option>
-        <option value="LIGHT">Stock Light</option>
-        <option value="NASCAR">NASCAR Brasil</option>
-        <option value="MBR">MBR / F-Truck</option>
-        <option value="CASCAVEL DE OURO">Cascavel de Ouro</option>
-        <option value="SERTÕES">Sertões</option>
-      </select>
-
-      <select id="filtroPass" class="select-pill" onchange="renderAll()">
-        <option value="TODOS">Todos passageiros</option>
-        <option value="Você (CGH)">Você (CGH)</option>
-        <option value="Equipe">Equipe</option>
-      </select>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-num" id="statEtapas">0</div>
-        <div class="stat-lbl">Etapas</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="statPendVoo">0</div>
-        <div class="stat-lbl">Voos pendentes</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="statPendHotel">0</div>
-        <div class="stat-lbl">Hotéis pend.</div>
-      </div>
-    </div>
-
-    <!-- ABA 1: CALENDÁRIO -->
+    <!-- ABA 1 (INICIAL): CALENDÁRIO VERTICAL SÓ DE FDS E CORRIDAS -->
     <section id="tab-cal">
-      <div id="listaCalendario"></div>
+      <div class="toggle-row">
+        <span id="resumoFds">Carregando...</span>
+        <button class="toggle-btn" id="btnToggleLivres" onclick="toggleLivres()">Mostrar FDS livres</button>
+      </div>
+      <div id="listaCalendarioVertical"></div>
     </section>
 
     <!-- ABA 2: VOO & HOTEL -->
     <section id="tab-voo" class="hidden">
       <div class="card">
-        <strong>✈️ Regra de Janela de Compra (Nacional / CGH)</strong>
-        <p style="margin:6px 0 0 0; font-size:0.8rem; color:var(--muted);">
-          Meses de pico (julho e dezembro) costumam pedir compra mais antecipada (70 a 105 dias antes); meses regulares geralmente têm boa janela entre 35 e 75 dias antes.
+        <strong>✈️ Regra de Janela de Compra (CGH)</strong>
+        <p style="margin:5px 0 0 0; font-size:0.78rem; color:var(--muted);">
+          Julho e dezembro (pico): 70 a 105 dias antes. Demais meses: 35 a 75 dias antes.
         </p>
       </div>
       <div id="listaVoos"></div>
     </section>
 
-    <!-- ABA 3: CARRO (KM + PEDÁGIO + TEMPO) -->
+    <!-- ABA 3: CARRO -->
     <section id="tab-carro" class="hidden">
       <div class="card">
         <strong>🚗 Parâmetros do Carro (Ida e Volta)</strong>
@@ -373,10 +414,10 @@
       <div id="listaCarro"></div>
     </section>
 
-    <!-- ABA 4: EDITAR ETAPA -->
+    <!-- ABA 4: EDITAR -->
     <section id="tab-edit" class="hidden">
       <div class="card">
-        <strong>📝 Editar Etapa / Passageiro / Status</strong>
+        <strong>📝 Editar Etapa / Status</strong>
         <div class="form-group" style="margin-top:8px;">
           <label>Escolha a etapa</label>
           <select id="selectEtapaEdit" onchange="carregarFormEtapa()"></select>
@@ -403,7 +444,7 @@
             <input type="number" id="editKm" />
           </div>
           <div class="form-group">
-            <label>Pedágio ida (R$)</label>
+            <label>Pedágio ida</label>
             <input type="number" id="editPed" step="5" />
           </div>
           <div class="form-group">
@@ -436,17 +477,17 @@
           </div>
         </div>
 
-        <button class="btn-primary" onclick="salvarEtapa()">💾 Salvar alterações no celular</button>
-        <button class="btn-secondary" onclick="resetarDados()">↺ Restaurar calendário padrão 2027</button>
+        <button class="btn-primary" onclick="salvarEtapa()">💾 Salvar no celular</button>
+        <button class="btn-secondary" onclick="resetarDados()">↺ Restaurar padrão 2027</button>
       </div>
     </section>
   </div>
 
-  <!-- Navegação inferior estilo app -->
+  <!-- Navegação inferior -->
   <nav class="bottom-nav">
     <button class="nav-btn active" id="btn-cal" onclick="switchTab('cal')">
       <span class="icon">📅</span>
-      <span>Agenda</span>
+      <span>Calendário</span>
     </button>
     <button class="nav-btn" id="btn-voo" onclick="switchTab('voo')">
       <span class="icon">✈️</span>
@@ -463,7 +504,8 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "best_lap_media_2027_v2";
+    const STORAGE_KEY = "best_lap_media_2027_v3";
+    const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 
     const DEFAULT_DATA = [
       { id: "E01", data: "2027-03-07", categoria: "STOCK", cidade: "Chapecó", uf: "SC", pass: "Você (CGH)", origem: "CGH", km: 980, ped: 165, tempo: 14.5, voo: 950, hotel: 520, stVoo: "Pendente", stHotel: "Pendente" },
@@ -504,6 +546,9 @@
       { id: "E36", data: "2027-12-12", categoria: "NASCAR", cidade: "Goiânia", uf: "GO", pass: "Você (CGH)", origem: "CGH", km: 925, ped: 95, tempo: 13.0, voo: 1120, hotel: 530, stVoo: "Pendente", stHotel: "Pendente" }
     ];
 
+    let activeCats = new Set(["STOCK", "LIGHT", "NASCAR", "MBR", "SERTÕES", "CASCAVEL DE OURO"]);
+    let mostrarLivres = false;
+
     function catClass(cat) {
       if (cat.startsWith("CASCAVEL")) return "cat-CASCAVEL";
       return "cat-" + cat;
@@ -523,9 +568,124 @@
 
     let etapas = loadData();
 
+    function toggleCat(cat) {
+      if (activeCats.has(cat)) {
+        if (activeCats.size === 1) {
+          activeCats = new Set(["STOCK", "LIGHT", "NASCAR", "MBR", "SERTÕES", "CASCAVEL DE OURO"]);
+        } else {
+          activeCats.delete(cat);
+        }
+      } else {
+        activeCats.add(cat);
+      }
+      document.querySelectorAll(".leg-pill").forEach((btn) => {
+        btn.classList.toggle("inactive", !activeCats.has(btn.dataset.cat));
+      });
+      renderAll();
+    }
+
+    function toggleLivres() {
+      mostrarLivres = !mostrarLivres;
+      document.getElementById("btnToggleLivres").textContent = mostrarLivres ? "Ocultar FDS livres" : "Mostrar FDS livres";
+      renderCalendarioVertical();
+    }
+
     function formatDateBR(iso) {
       const [y, m, d] = iso.split("-");
       return `${d}/${m}/${y}`;
+    }
+
+    // Gera todos os finais de semana (Sáb/Dom) de 2027 (de março a dezembro por padrão, ou ano todo)
+    function gerarFinaisDeSemana2027() {
+      const fds = [];
+      let dt = new Date(2027, 0, 2); // Primeiro sábado de 2027 (02/01/2027)
+      while (dt.getFullYear() === 2027) {
+        const sat = new Date(dt);
+        const sun = new Date(dt);
+        sun.setDate(sun.getDate() + 1);
+        fds.push({ sat, sun });
+        dt.setDate(dt.getDate() + 7);
+      }
+      return fds;
+    }
+
+    function toISO(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function renderCalendarioVertical() {
+      const filtradas = etapas.filter((e) => activeCats.has(e.categoria));
+      const allFds = gerarFinaisDeSemana2027();
+
+      // Agrupa por mês (usando o domingo do FDS como referência)
+      const byMonth = {};
+      let fdsComCorrida = 0;
+
+      allFds.forEach((wk) => {
+        const satISO = toISO(wk.sat);
+        const sunISO = toISO(wk.sun);
+        const races = filtradas.filter((e) => e.data === satISO || e.data === sunISO);
+
+        if (races.length > 0) fdsComCorrida++;
+        if (!mostrarLivres && races.length === 0) return;
+
+        const mIdx = wk.sun.getMonth();
+        if (!byMonth[mIdx]) byMonth[mIdx] = [];
+        byMonth[mIdx].push({ wk, races });
+      });
+
+      document.getElementById("resumoFds").textContent = `${fdsComCorrida} FDS com corrida · ${filtradas.length} etapas`;
+
+      const container = document.getElementById("listaCalendarioVertical");
+      const monthKeys = Object.keys(byMonth).map(Number).sort((a, b) => a - b);
+
+      if (monthKeys.length === 0) {
+        container.innerHTML = `<div class="card"><span class="livre-txt">Nenhuma corrida selecionada.</span></div>`;
+        return;
+      }
+
+      container.innerHTML = monthKeys.map((mIdx) => {
+        const rowsHtml = byMonth[mIdx].map(({ wk, races }) => {
+          const dSat = String(wk.sat.getDate()).padStart(2, "0");
+          const dSun = String(wk.sun.getDate()).padStart(2, "0");
+          const mShort = MESES[wk.sun.getMonth()].slice(0, 3);
+          const uniqueCities = new Set(races.map((r) => r.cidade));
+          const hasClash = uniqueCities.size > 1;
+
+          const racesHtml = races.length === 0
+            ? `<div class="livre-txt">Livre</div>`
+            : races.map((r) => `
+                <div class="race-chip ${catClass(r.categoria)}">
+                  <div class="rc-left">
+                    <span class="rc-cat">${r.categoria}</span>
+                    <span class="rc-city">${r.cidade}</span>
+                  </div>
+                  <span class="rc-uf">${r.uf}</span>
+                </div>
+              `).join("");
+
+          return `
+            <div class="weekend-row ${races.length === 0 ? "empty-fds" : ""} ${hasClash ? "has-clash" : ""}">
+              <div class="fds-date">
+                <div class="fds-days">${dSat}/${dSun}</div>
+                <div class="fds-sub">${mShort}</div>
+              </div>
+              <div class="fds-races">
+                ${hasClash ? `<div><span class="clash-tag">⚠️ ${uniqueCities.size} praças no mesmo FDS</span></div>` : ""}
+                ${racesHtml}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="month-header">
+            <span>${MESES[mIdx]} 2027</span>
+            <span style="font-size:0.68rem; color:var(--muted);">${byMonth[mIdx].length} FDS</span>
+          </div>
+          ${rowsHtml}
+        `;
+      }).join("");
     }
 
     function janelaCompra(isoDate) {
@@ -544,59 +704,22 @@
 
       let status = "Monitorar";
       let classe = "tag";
-      if (diffDays < 0) {
-        status = "Encerrada";
-      } else if (diffDays >= fim && diffDays <= ini) {
-        status = "JANELA IDEAL AGORA";
-        classe = "tag tag-green";
-      } else if (diffDays < fim) {
-        status = "Comprar logo (tarifa sobe)";
-        classe = "tag tag-warn";
-      }
+      if (diffDays < 0) status = "Encerrada";
+      else if (diffDays >= fim && diffDays <= ini) { status = "JANELA IDEAL"; classe = "tag tag-green"; }
+      else if (diffDays < fim) { status = "Comprar logo"; classe = "tag tag-warn"; }
 
       return { diffDays, janelaStr: `${fmt(dIni)} a ${fmt(dFim)}`, status, classe };
     }
 
-    function getFiltered() {
-      const cat = document.getElementById("filtroCat").value;
-      const pass = document.getElementById("filtroPass").value;
-      return etapas.filter((e) => {
-        const okCat = cat === "TODAS" || e.categoria === cat;
-        const okPass = pass === "TODOS" || e.pass === pass || e.pass === "Ambos";
-        return okCat && okPass;
-      });
-    }
-
     function renderAll() {
-      const list = getFiltered();
-      document.getElementById("statEtapas").textContent = list.length;
-      document.getElementById("statPendVoo").textContent = list.filter((e) => e.stVoo === "Pendente").length;
-      document.getElementById("statPendHotel").textContent = list.filter((e) => e.stHotel === "Pendente").length;
+      renderCalendarioVertical();
 
+      const filtradas = etapas.filter((e) => activeCats.has(e.categoria));
       const precoComb = parseFloat(document.getElementById("precoComb").value) || 6.2;
       const consumo = parseFloat(document.getElementById("consumoKmL").value) || 11.0;
 
-      // 1. Agenda
-      const calEl = document.getElementById("listaCalendario");
-      calEl.innerHTML = list.map((e) => `
-        <div class="card">
-          <div class="card-top">
-            <span class="date-badge">🗓️ ${formatDateBR(e.data)}</span>
-            <span class="cat-badge ${catClass(e.categoria)}">${e.categoria}</span>
-          </div>
-          <div class="city-title">${e.cidade} (${e.uf})</div>
-          <div class="meta-row">
-            <span class="tag">👤 ${e.pass}</span>
-            <span class="tag">📍 Origem: ${e.origem}</span>
-            <span class="tag">✈️ ${e.stVoo}</span>
-            <span class="tag">🏨 ${e.stHotel}</span>
-          </div>
-        </div>
-      `).join("");
-
-      // 2. Voo & Hotel
-      const vooEl = document.getElementById("listaVoos");
-      vooEl.innerHTML = list.map((e) => {
+      // Voo & Hotel
+      document.getElementById("listaVoos").innerHTML = filtradas.map((e) => {
         const j = janelaCompra(e.data);
         return `
           <div class="card">
@@ -605,17 +728,16 @@
               <span class="${j.classe}">${j.status}</span>
             </div>
             <div class="meta-row">
+              <span class="tag">${e.categoria}</span>
               <span class="tag">👤 ${e.pass} (${e.origem})</span>
-              <span class="tag">🎯 Janela voo: ${j.janelaStr}</span>
-              <span class="tag">⏳ ${j.diffDays} dias</span>
+              <span class="tag">🎯 ${j.janelaStr}</span>
             </div>
           </div>
         `;
       }).join("");
 
-      // 3. Carro vs Voo
-      const carroEl = document.getElementById("listaCarro");
-      carroEl.innerHTML = list.map((e) => {
+      // Carro
+      document.getElementById("listaCarro").innerHTML = filtradas.map((e) => {
         const kmTotal = e.km * 2;
         const tempoTotal = (e.tempo * 2).toFixed(1);
         const combTotal = (kmTotal / consumo) * precoComb;
@@ -623,21 +745,20 @@
         const totalCarro = combTotal + pedTotal;
         const totalVooHotel = e.voo + e.hotel;
         const melhor = (e.uf === "SP" && e.km < 250) ? "🚗 Carro (SP)" : (totalCarro < totalVooHotel && e.tempo * 2 <= 20 ? "🚗 Carro compensa" : "✈️ Voo (CGH)");
-
         return `
           <div class="card">
             <div class="card-top">
-              <span class="date-badge">${formatDateBR(e.data)} · ${e.cidade} (${e.categoria})</span>
+              <span class="date-badge">${formatDateBR(e.data)} · ${e.cidade}</span>
               <span class="tag tag-green">${melhor}</span>
             </div>
             <div class="meta-row">
-              <span class="tag">🛣️ ${kmTotal} km (ida/volta)</span>
-              <span class="tag">⏱️ ~${tempoTotal}h estrada</span>
-              <span class="tag">👤 ${e.pass}</span>
+              <span class="tag">${e.categoria}</span>
+              <span class="tag">🛣️ ${kmTotal} km</span>
+              <span class="tag">⏱️ ~${tempoTotal}h</span>
             </div>
             <div class="calc-box">
-              <strong>Carro:</strong> R$ ${totalCarro.toFixed(0)} (Comb. R$ ${combTotal.toFixed(0)} + Pedágio R$ ${pedTotal.toFixed(0)})<br/>
-              <strong>Voo ref. + Hotel:</strong> R$ ${totalVooHotel.toFixed(0)} (Voo R$ ${e.voo.toFixed(0)} + Hotel R$ ${e.hotel.toFixed(0)})
+              <strong>Carro:</strong> R$ ${totalCarro.toFixed(0)} (Comb. R$ ${combTotal.toFixed(0)} + Ped. R$ ${pedTotal.toFixed(0)})<br/>
+              <strong>Voo + Hotel:</strong> R$ ${totalVooHotel.toFixed(0)}
             </div>
           </div>
         `;
@@ -677,7 +798,7 @@
       etapas[idx].stHotel = document.getElementById("editStHotel").value;
       saveData(etapas);
       renderAll();
-      alert("Alterações salvas no aparelho!");
+      alert("Salvo!");
     }
 
     function resetarDados() {
@@ -685,7 +806,7 @@
       saveData(etapas);
       preencherSelectEdicao();
       renderAll();
-      alert("Calendário 2027 restaurado ao padrão.");
+      alert("Calendário restaurado.");
     }
 
     function switchTab(tab) {
